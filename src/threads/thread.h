@@ -5,6 +5,12 @@
 #include <list.h>
 #include <stdint.h>
 
+#ifdef USERPROG
+#include "threads/synch.h"
+struct file;  /* Forward declaration */
+struct child_status;  /* Forward declaration */
+#endif
+
 /* States in a thread's life cycle. */
 enum thread_status
   {
@@ -96,6 +102,14 @@ struct thread
 #ifdef USERPROG
     /* Owned by userprog/process.c. */
     uint32_t *pagedir;                  /* Page directory. */
+    struct file *file_descriptors[128];  /* File descriptor table - max 128 files */
+    int exit_status;                     /* Exit status for this process */
+    struct list child_list;              /* List of child_status structures */
+    struct semaphore load_sema;          /* Semaphore for waiting on load */
+    bool load_success;                   /* Whether load was successful */
+    struct thread *parent;               /* Parent thread */
+    struct child_status *child_status;   /* Pointer to our child_status in parent's list */
+    struct file *executable;             /* The executable file (for deny write) */
 #endif
 
     /* Owned by thread.c. */
