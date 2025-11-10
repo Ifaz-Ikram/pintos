@@ -1,0 +1,40 @@
+# Pintos build artifacts
+*.o
+*.d
+*.a
+*.img
+*.dsk
+*.bin
+*.iso
+*.elf
+*.map
+*.exe
+*.out
+*.log
+
+# Build directories
+build/
+obj/
+bin/
+
+# Compiled tests
+src/*/build/
+src/tests/*.result
+src/tests/*.output
+
+# Bochs and QEMU files
+bochsrc.txt
+bochsout.txt
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Dependency files
+*.dep
+*.depends
