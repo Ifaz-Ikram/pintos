@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pintos Kernel Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">PINTOS_KERNEL_LAB</div>
+      <div class="status-strip">
+        <span id="build-status">Build Idle</span>
+        <span id="test-status">Tests Not Run</span>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="project-card">
+          <div class="chip">Project 2</div>
+          <strong>User Programs</strong>
+          <small>x86 teaching kernel</small>
+        </div>
+        <nav id="nav"></nav>
+      </aside>
+      <main class="main">
+        <section id="overview" class="screen active"></section>
+        <section id="build" class="screen"></section>
+        <section id="tests" class="screen"></section>
+        <section id="logs" class="screen"></section>
+        <section id="source" class="screen"></section>
+        <section id="settings" class="screen"></section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

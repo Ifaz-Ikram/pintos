@@ -31,7 +31,7 @@ divl (uint64_t n, uint32_t d)
 
   asm ("divl %4"
        : "=d" (r), "=a" (q)
-       : "0" (n1), "1" (n0), "rm" (d));
+       : "0" (n1), "1" (n0), "c" (d));
 
   return q;
 }
